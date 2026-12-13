@@ -19,6 +19,13 @@ type consola struct {
 }
 
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == "web" {
+		if err := servirWeb(); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return
+	}
 	if err := ejecutar(os.Stdin, os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, "Error de lectura:", err)
 		os.Exit(1)
